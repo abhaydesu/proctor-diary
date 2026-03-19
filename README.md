@@ -10,18 +10,6 @@ A sophisticated, production-grade management system designed for institutional o
 - **Form Submission & Archive**: Students can fill out pending forms and view a persistent history of their previously submitted responses.
 - **Role-Based Access**: Secure JWT authentication with strict separation of Proctor and Student capabilities.
 
-## 🛠️ Technology Stack
-
-| Component | Technology |
-| :--- | :--- |
-| **Frontend** | React (Vite), Vanilla CSS, Axios |
-| **Backend** | Node.js, Express.js |
-| **Database** | MongoDB (Mongoose) |
-| **Auth** | JWT (JSON Web Tokens), Bcrypt.js |
-| **Design** | Deep Neutral Palette, Bricolage Grotesque, Space Mono |
-
----
-
 ## 💻 Local Setup
 
 ### 1. Prerequisites
@@ -42,9 +30,7 @@ cd proctor-diary
    ```
 2. Create a `.env` file in the `server` directory:
    ```env
-   PORT=5001
    MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_secure_random_secret
    ```
 3. Start the server:
    ```bash
