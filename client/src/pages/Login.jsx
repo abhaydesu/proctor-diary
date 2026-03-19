@@ -15,7 +15,7 @@ const Login = () => {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError('Invalid credentials. Please verify your details.');
+      setError('Invalid credentials. Please verify your email and password, then try again.');
     }
   };
 
@@ -35,23 +35,29 @@ const Login = () => {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Email Address</label>
+            <label htmlFor="login-email">Email Address</label>
             <input 
+              id="login-email"
+              name="email"
               type="email" 
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
               required 
               placeholder="e.g. jdoe@institution.edu" 
+              autoComplete="email"
             />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label htmlFor="login-password">Password</label>
             <input 
+              id="login-password"
+              name="password"
               type="password" 
               value={password} 
               onChange={(e) => setPassword(e.target.value)} 
               required 
               placeholder="Enter your security passcode" 
+              autoComplete="current-password"
             />
           </div>
           <button type="submit" className="btn-primary">Sign In</button>

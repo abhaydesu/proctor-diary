@@ -12,6 +12,7 @@ const StudentDashboard = () => {
   const [selectedForm, setSelectedForm] = useState(null);
   const [answers, setAnswers] = useState([]);
   const [message, setMessage] = useState('');
+  const [selectedCompletedForm, setSelectedCompletedForm] = useState(null);
   
   const navigate = useNavigate();
 
@@ -78,9 +79,9 @@ const StudentDashboard = () => {
       </header>
 
       <div className="tabs-container">
-        <button onClick={() => setActiveTab('diary')} className={`tab-btn ${activeTab === 'diary' ? 'active' : ''}`}>My Diary</button>
-        <button onClick={() => setActiveTab('forms')} className={`tab-btn ${activeTab === 'forms' ? 'active' : ''}`}>Pending Forms</button>
-        <button onClick={() => setActiveTab('completed')} className={`tab-btn ${activeTab === 'completed' ? 'active' : ''}`}>Completed Forms</button>
+        <button onClick={() => { setActiveTab('diary'); setSelectedCompletedForm(null); }} className={`tab-btn ${activeTab === 'diary' ? 'active' : ''}`}>My Diary</button>
+        <button onClick={() => { setActiveTab('forms'); setSelectedCompletedForm(null); }} className={`tab-btn ${activeTab === 'forms' ? 'active' : ''}`}>Pending Forms</button>
+        <button onClick={() => { setActiveTab('completed'); setSelectedCompletedForm(null); }} className={`tab-btn ${activeTab === 'completed' ? 'active' : ''}`}>Completed Forms</button>
       </div>
 
       {activeTab === 'diary' && (
@@ -96,7 +97,7 @@ const StudentDashboard = () => {
             ) : (
               entries.map(entry => (
                 <div key={entry._id} className="diary-card">
-                  <div className="diary-date">{new Date(entry.date).toLocaleDateString()}</div>
+                  <div className="diary-date">{new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(entry.date))}</div>
                   <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>{entry.topic}</h3>
                   <p style={{ fontSize: '0.95rem', lineHeight: '1.6', color: 'var(--text-muted)', flex: 1, paddingBottom: '1rem' }}>
                     {entry.notes}
@@ -123,22 +124,38 @@ const StudentDashboard = () => {
         </div>
       )}
 
-      {activeTab === 'completed' && (
+      {activeTab === 'completed' && !selectedCompletedForm && (
         <div className="diary-grid">
           {myResponses.length === 0 ? <div className="surface-box" style={{ gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-muted)' }}>No completed forms found.</div> : myResponses.map(r => (
-            <div key={r._id} className="diary-card" style={{ cursor: 'default' }}>
-              <div className="diary-date">Submitted: {new Date(r.createdAt).toLocaleDateString()}</div>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>{r.form?.title || 'Unknown Form'}</h3>
-              <div style={{ marginTop: '1rem', borderTop: '1px solid var(--border-color)', paddingTop: '1rem' }}>
-                {r.answers.map((a, i) => (
-                  <div key={i} style={{ marginBottom: '0.75rem' }}>
-                    <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--accent)', fontWeight: 'bold' }}>Q: {a.question}</div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-main)' }}>{a.answer}</div>
-                  </div>
-                ))}
-              </div>
+            <div key={r._id} className="diary-card">
+              <div className="diary-date">Submitted: {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(r.createdAt))}</div>
+              <h3 style={{ fontSize: '1.1rem', marginBottom: '1.5rem', flex: 1 }}>{r.form?.title || 'Unknown Form'}</h3>
+              <button 
+                onClick={() => setSelectedCompletedForm(r)} 
+                className="btn-secondary" 
+                style={{ marginTop: 'auto', width: '100%' }}
+              >
+                View Details
+              </button>
             </div>
           ))}
+        </div>
+      )}
+
+      {activeTab === 'completed' && selectedCompletedForm && (
+        <div className="surface-box">
+          <button onClick={() => setSelectedCompletedForm(null)} className="btn-secondary" style={{ width: 'auto', marginBottom: '1.5rem' }}>← Back to Archive</button>
+          <div className="diary-date" style={{ marginBottom: '0.5rem', marginTop: '1rem' }}>Submitted: {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(selectedCompletedForm.createdAt))}</div>
+          <h3 style={{ fontSize: '1.75rem', marginBottom: '2.5rem' }}>{selectedCompletedForm.form?.title || 'Unknown Form'}</h3>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            {selectedCompletedForm.answers.map((a, i) => (
+              <div key={i} style={{ paddingBottom: '1.5rem', borderBottom: '1px solid var(--border-color)' }}>
+                <div className="label-text" style={{ color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Q: {a.question}</div>
+                <div style={{ fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.6' }}>{a.answer}</div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
@@ -153,8 +170,10 @@ const StudentDashboard = () => {
           <form onSubmit={handleSubmitResponse}>
             {selectedForm.questions.map((q, i) => (
               <div key={i} className="form-group">
-                <label style={{ fontSize: '1rem', color: 'var(--text-main)', textTransform: 'none' }}>{q}</label>
+                <label htmlFor={`answer-${i}`} style={{ fontSize: '1rem', color: 'var(--text-main)', textTransform: 'none' }}>{q}</label>
                 <textarea 
+                  id={`answer-${i}`}
+                  name={`answer-${i}`}
                   value={answers[i].answer} 
                   onChange={(e) => {
                     const newAnswers = [...answers];

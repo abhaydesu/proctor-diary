@@ -32,7 +32,7 @@ const Register = () => {
       await register(name, email, password, role, role === 'student' ? proctorId : null);
       navigate('/');
     } catch (err) {
-      setError('Registration encountered an error. Please review your input.');
+      setError('Registration failed. Please check your inputs or try a different email address.');
     }
   };
 
@@ -52,28 +52,28 @@ const Register = () => {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Full Name</label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Legal Name" />
+            <label htmlFor="reg-name">Full Name</label>
+            <input id="reg-name" name="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Legal Name" autoComplete="name" />
           </div>
           <div className="form-group">
-            <label>Email Address</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="Official Institutional Email" />
+            <label htmlFor="reg-email">Email Address</label>
+            <input id="reg-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="Official Institutional Email" autoComplete="email" />
           </div>
           <div className="form-group">
-            <label>Password</label>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Create strong password" />
+            <label htmlFor="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Create strong password" autoComplete="new-password" />
           </div>
           <div className="form-group">
-            <label>Designation</label>
-            <select value={role} onChange={(e) => setRole(e.target.value)}>
+            <label htmlFor="reg-role">Designation</label>
+            <select id="reg-role" name="role" value={role} onChange={(e) => setRole(e.target.value)}>
               <option value="student">Student</option>
               <option value="proctor">Proctor</option>
             </select>
           </div>
           {role === 'student' && (
             <div className="form-group">
-              <label>Assigned Proctor (Optional)</label>
-              <select value={proctorId} onChange={(e) => setProctorId(e.target.value)}>
+              <label htmlFor="reg-proctor">Assigned Proctor (Optional)</label>
+              <select id="reg-proctor" name="proctorId" value={proctorId} onChange={(e) => setProctorId(e.target.value)}>
                 <option value="">-- Unassigned --</option>
                 {proctors.map(p => (
                   <option key={p._id} value={p._id}>{p.name} ({p.email})</option>

@@ -156,14 +156,14 @@ const ProctorDashboard = () => {
                 </div>
               </div>
               <div className="form-group">
-                <label>Log Topic</label>
-                <input type="text" value={topic} onChange={(e) => setTopic(e.target.value)} required placeholder="e.g. Monthly Review" />
+                <label htmlFor="log-topic">Log Topic</label>
+                <input id="log-topic" name="topic" type="text" value={topic} onChange={(e) => setTopic(e.target.value)} required placeholder="e.g. Monthly Review" />
               </div>
               <button type="submit" className="btn-primary">Submit for {selectedStudentIds.length} Students</button>
             </div>
             <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Comprehensive Notes</label>
-              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} required style={{ height: 'calc(100% - 35px)', resize: 'vertical' }} placeholder="Detail the official observation or record here..." />
+              <label htmlFor="log-notes">Comprehensive Notes</label>
+              <textarea id="log-notes" name="notes" value={notes} onChange={(e) => setNotes(e.target.value)} required style={{ height: 'calc(100% - 35px)', resize: 'vertical' }} placeholder="Detail the official observation or record here..." />
             </div>
           </form>
         </div>
@@ -175,18 +175,18 @@ const ProctorDashboard = () => {
           {formMessage && <div className="badge" style={{ display: 'block', marginBottom: '1rem' }}>{formMessage}</div>}
           <form onSubmit={handleCreateForm}>
             <div className="form-group">
-              <label>Form Title</label>
-              <input type="text" value={formTitle} onChange={(e) => setFormTitle(e.target.value)} required />
+              <label htmlFor="form-title">Form Title</label>
+              <input id="form-title" name="title" type="text" value={formTitle} onChange={(e) => setFormTitle(e.target.value)} required />
             </div>
             <div className="form-group">
-              <label>Description</label>
-              <input type="text" value={formDesc} onChange={(e) => setFormDesc(e.target.value)} />
+              <label htmlFor="form-desc">Description</label>
+              <input id="form-desc" name="description" type="text" value={formDesc} onChange={(e) => setFormDesc(e.target.value)} />
             </div>
             <div className="form-group">
               <label>Questions</label>
               {questions.map((q, i) => (
                 <div key={i} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                  <input type="text" value={q} onChange={(e) => {
+                  <input aria-label={`Question ${i+1}`} name={`question-${i}`} autoComplete="off" type="text" value={q} onChange={(e) => {
                     const newQs = [...questions];
                     newQs[i] = e.target.value;
                     setQuestions(newQs);
@@ -225,10 +225,10 @@ const ProctorDashboard = () => {
           
           <div style={{ display: 'grid', gap: '1.5rem' }}>
             {formResponses.length === 0 ? <p>No responses submitted yet.</p> : formResponses.map(r => (
-              <div key={r._id} className="diary-card" style={{ borderLeft: '4px solid var(--text-main)', paddingLeft: '2.5rem' }}>
+              <div key={r._id} className="diary-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
                   <strong style={{ fontSize: '1.1rem' }}>{r.student?.name}</strong>
-                  <span className="diary-date">{new Date(r.createdAt).toLocaleString()}</span>
+                  <span className="diary-date">{new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(r.createdAt))}</span>
                 </div>
                 {r.answers.map((a, i) => (
                   <div key={i} style={{ marginBottom: '1.25rem' }}>
