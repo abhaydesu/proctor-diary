@@ -3,6 +3,8 @@ import axios from 'axios';
 
 export const AuthContext = createContext();
 
+const API = 'http://localhost:5001/api';
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -17,16 +19,35 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const config = { headers: { 'Content-Type': 'application/json' } };
-    const { data } = await axios.post('http://localhost:5001/api/auth/login', { email, password }, config);
+    const { data } = await axios.post(`${API}/auth/login`, { email, password }, config);
     setUser(data);
     localStorage.setItem('userInfo', JSON.stringify(data));
   };
 
-  const register = async (name, email, password, role, proctorId) => {
+  /**
+   * Register a new user.
+   * For students, pass the full profileData object.
+   * For proctors, just name/email/password/role.
+   */
+  const register = async (payload) => {
     const config = { headers: { 'Content-Type': 'application/json' } };
-    const { data } = await axios.post('http://localhost:5001/api/auth/register', { name, email, password, role, proctorId }, config);
+    const { data } = await axios.post(`${API}/auth/register`, payload, config);
     setUser(data);
     localStorage.setItem('userInfo', JSON.stringify(data));
+  };
+
+  const refreshUser = async () => {
+    if (!user?.token) return;
+    try {
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      const { data } = await axios.get(`${API}/users/profile`, config);
+      // We merge the token back because the profile endpoint might not return it
+      const updatedUser = { ...data, token: user.token };
+      setUser(updatedUser);
+      localStorage.setItem('userInfo', JSON.stringify(updatedUser));
+    } catch (err) {
+      console.error('Failed to refresh user:', err);
+    }
   };
 
   const logout = () => {
@@ -35,7 +56,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, refreshUser, loading }}>
       {!loading && children}
     </AuthContext.Provider>
   );

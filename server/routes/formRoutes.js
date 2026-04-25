@@ -1,5 +1,5 @@
 import express from 'express';
-import { createForm, getForms, submitResponse, getFormResponses, getMyResponses } from '../controllers/formController.js';
+import { createForm, getForms, submitResponse, getFormResponses, getMyResponses, saveReport } from '../controllers/formController.js';
 import { protect, proctorOnly, studentOnly } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
@@ -13,5 +13,7 @@ router.route('/')
 router.route('/:id/responses')
   .post(protect, studentOnly, submitResponse)
   .get(protect, proctorOnly, getFormResponses);
+
+router.put('/:id/report', protect, proctorOnly, saveReport);
 
 export default router;

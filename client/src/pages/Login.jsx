@@ -22,9 +22,10 @@ const Login = () => {
   return (
     <div className="auth-wrapper">
       <div className="auth-content">
-        <div style={{ marginBottom: '2.5rem' }}>
-          <h2 style={{ fontSize: '1.75rem', marginBottom: '0.25rem' }}>Proctor Diary Log</h2>
-          <p className="mono" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Official records management system.</p>
+        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+          <img src="/logo.png" alt="DSI Logo" className="auth-logo" />
+          <h2 style={{ fontSize: '1.6rem', marginBottom: '0.2rem' }}>Proctor Diary</h2>
+          <p className="label-text" style={{ color: 'var(--text-muted)' }}>Dayananda Sagar Institutions</p>
         </div>
 
         {error && (

@@ -17,6 +17,32 @@ const formSchema = new mongoose.Schema({
     type: String,
     required: true,
   }],
+  targetSemesters: [{
+    type: Number,
+    min: 1,
+    max: 8,
+  }],
+  isMeeting: {
+    type: Boolean,
+    default: false,
+  },
+  meetingDetails: {
+    date: { type: String },
+    time: { type: String },
+    room: { type: String },
+  },
+  reportData: {
+    academicYear: { type: String },
+    semesterType: { type: String },
+    meetingNumber: { type: String },
+    mentorName: { type: String },
+    date: { type: String },
+    description: { type: String },
+    agenda: [{ item: String, comments: String }],
+    absentees: [{ usn: String, name: String, remarks: String, action: String }],
+    remarks: { type: String },
+    photoBase64: { type: String },
+  },
 }, { timestamps: true });
 
 const Form = mongoose.model('Form', formSchema);
